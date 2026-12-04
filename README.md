@@ -96,7 +96,14 @@ Les ressources externes sont autorisées par le sujet TP2 à condition d’être
 
 ## Démonstration
 
-Les mots de passe des comptes de démonstration ne sont pas publiés dans ce dépôt. Si un accès de démonstration est nécessaire, demandez les identifiants séparément au propriétaire du projet; ne les réutilisez pas comme comptes personnels ou de production.
+Deux comptes de démonstration sont prévus pour l’évaluation du TP :
+
+| Compte | Login (email) | Mot de passe |
+| --- | --- | --- |
+| User 1 | `user1@example.com` | Communiqué séparément |
+| User 2 | `user2@example.com` | Communiqué séparément |
+
+Les mots de passe sont transmis au professeur par un canal privé et ne sont pas publiés dans ce dépôt public. Ces comptes sont réservés à la démonstration; ne pas les utiliser comme comptes personnels ou de production.
 
 Parcours de démonstration : connexion, catalogue, détail, ajout/retrait au panier et vérification du total, profil, déconnexion, puis ajout d’un vêtement si le preset Cloudinary et les ressources IA sont configurés.
 
