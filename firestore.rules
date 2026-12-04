@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function hasClothifyProfile() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    match /clothes/{clothingId} {
+      function validClothing() {
+        let data = request.resource.data;
+        let fields = ['imageUrl', 'title', 'category', 'size', 'brand', 'price'];
+        return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+          && data.imageUrl is string && data.imageUrl.size() <= 2048
+          && data.imageUrl.matches('^https://res[.]cloudinary[.]com/i3tsmkmq/image/upload/[^?# ]+$')
+          && data.title is string && data.title.size() <= 120
+          && data.title.matches('(?s).*[^[:space:]].*')
+          && data.brand is string && data.brand.size() <= 80
+          && data.brand.matches('(?s).*[^[:space:]].*')
+          && data.price is int && data.price > 0 && data.price <= 9007199254740991
+          && ((data.category in ['Haut', 'Veste']
+                && data.size in ['XS', 'S', 'M', 'L', 'XL', 'XXL'])
+            || (data.category in ['Pantalon', 'Short', 'Robe', 'Jupe']
+                && data.size in ['34', '36', '38', '40', '42', '44', '46', '48']));
+      }
+
+      allow get, list: if hasClothifyProfile();
+      allow create: if hasClothifyProfile() && validClothing();
+    }
+
+    match /users/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validProfileUpdate() {
+        let data = request.resource.data;
+        return data.diff(resource.data).affectedKeys()
+            .hasOnly(['birthday', 'address', 'postalCode', 'city'])
+          && data.birthday is timestamp
+          && data.birthday <= request.time
+          && data.address is string
+          && data.address.matches('(?s).*[^[:space:]].*')
+          && data.postalCode is string
+          && data.postalCode.matches('^[0-9]+$')
+          && data.city is string
+          && data.city.matches('(?s).*[^[:space:]].*');
+      }
+
+      allow get: if isOwner();
+      allow update: if isOwner() && validProfileUpdate();
+
+      match /cartItems/{cartItemId} {
+        function isCartOwner() {
+          return isOwner() && hasClothifyProfile();
+        }
+
+        allow get, list, delete: if isCartOwner();
+
+        allow create: if isCartOwner()
+          && request.resource.data.keys().hasOnly(['clothingId'])
+          && request.resource.data.clothingId is string
+          && request.resource.data.clothingId.matches('^[^/]+$')
+          && exists(/databases/$(database)/documents/clothes/$(request.resource.data.clothingId));
+      }
+    }
+  }
+}
