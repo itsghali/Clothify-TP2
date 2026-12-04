@@ -100,10 +100,10 @@ Deux comptes de démonstration sont prévus pour l’évaluation du TP :
 
 | Compte | Login (email) | Mot de passe |
 | --- | --- | --- |
-| User 1 | `user1@example.com` | Communiqué séparément |
-| User 2 | `user2@example.com` | Communiqué séparément |
+| User 1 | `user1@example.com` | Clothify2026A! |
+| User 2 | `user2@example.com` | Clothify2026B! |
 
-Les mots de passe sont transmis au professeur par un canal privé et ne sont pas publiés dans ce dépôt public. Ces comptes sont réservés à la démonstration; ne pas les utiliser comme comptes personnels ou de production.
+Ces identifiants publics sont réservés aux tests et à la démonstration académique. N’y stockez aucune donnée personnelle ou confidentielle. Les comptes étant partagés, leur mot de passe ou leurs données peuvent être modifiés par d’autres utilisateurs.
 
 Parcours de démonstration : connexion, catalogue, détail, ajout/retrait au panier et vérification du total, profil, déconnexion, puis ajout d’un vêtement si le preset Cloudinary et les ressources IA sont configurés.
 
@@ -118,6 +118,6 @@ Parcours de démonstration : connexion, catalogue, détail, ajout/retrait au pan
 
 ## Sécurité et livraison
 
-Ce dépôt public contient les options Firebase Web destinées au client, pas d’identifiants Admin ni de mots de passe. Aucune règle de production, aucun compte de démonstration et aucun paramètre Cloudinary n’ont été modifiés. Les restrictions effectives du preset Cloudinary n’ont pas pu être confirmées; les règles Firestore actives diffèrent du fichier du dépôt. Les dépendances de test Node présentaient 13 avis npm de sévérité modérée et aucun avis haut ou critique au moment du contrôle; les mises à jour compatibles ont été appliquées, mais ces avis résiduels restent à examiner.
+Ce dépôt public contient les options Firebase Web destinées au client et les identifiants des deux comptes de démonstration, mais pas d’identifiants Admin. Aucune règle de production, aucun compte de démonstration et aucun paramètre Cloudinary n’ont été modifiés. Les restrictions effectives du preset Cloudinary n’ont pas pu être confirmées; les règles Firestore actives diffèrent du fichier du dépôt. Les dépendances de test Node présentaient 13 avis npm de sévérité modérée et aucun avis haut ou critique au moment du contrôle; les mises à jour compatibles ont été appliquées, mais ces avis résiduels restent à examiner.
 
 Le suivi de traçabilité du sujet, des décisions de conception, des résultats et des limites se trouve dans [`PLAN.md`](./PLAN.md). L’état P4-S1 demeure **Awaiting Validation**; ce dépôt ne déclare ni acceptation finale, ni fusion, ni déploiement, ni remise du TP.
