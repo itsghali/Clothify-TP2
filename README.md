@@ -29,7 +29,7 @@ Clothify est une application e-commerce de vêtements développée avec Flutter 
 
 [Accéder à Clothify](https://clothify-tp2-itsghali--professeur-2m6vz734.web.app/)
 
-Le lien de prévisualisation Firebase est actif jusqu'au 11 décembre 2026.
+Le lien de prévisualisation Firebase est actif jusqu'au 4 janvier 2027 à 13 h 22 (heure du Maroc).
 
 ### Comptes de test
 
